@@ -53,6 +53,31 @@ Solace Quarkus Extension 3.5.0 is based on Quarkus 3.40.x and is built and teste
 The extension uses the dependency versions managed by the Quarkus platform, such as SmallRye Reactive Messaging and OpenTelemetry, and the Quarkus extension APIs of that release. Compatibility with earlier Quarkus versions is therefore not guaranteed. Applications that remain on Quarkus 3.27.x/3.33.x should continue to use Solace Quarkus Extension 3.3.x/3.4.x, and upgrade to 3.5.0 together with their move to Quarkus 3.40.x.
 ====
 
+[NOTE]
+====
+Netty is a transitive dependency of the extension, and its version in your application is normally managed by the Quarkus BOM that your application imports. Quarkus 3.40.2.1 and earlier 3.40.x releases manage Netty 4.1.140.Final or earlier, which does not include the security fixes delivered in Netty 4.1.142.Final.
+
+Starting from 3.5.1, the extension is built and tested with Netty 4.1.142.Final, but this does not change the Netty version used by your application. To use the fixed version, import the Netty BOM *before* the Quarkus BOM in the `dependencyManagement` section of your POM file:
+
+[source,xml]
+----
+<dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>io.netty</groupId>
+            <artifactId>netty-bom</artifactId>
+            <version>4.1.142.Final</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+        <!-- Keep your existing Quarkus BOM import here, after the Netty BOM -->
+    </dependencies>
+</dependencyManagement>
+----
+
+Remove this override once the Quarkus version you use manages Netty 4.1.142.Final or later.
+====
+
 Starting from 3.2.0 the extension also supports Solace JCSMP API alongside Solace Java Messaging API. This extension can be used in two ways
 
 {empty}1. `com.solace.quarkus:quarkus-solace-jcsmp-client`
